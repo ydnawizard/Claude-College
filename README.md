@@ -18,4 +18,5 @@ Self-paced college courses taught by Claude, one repository per course. Each cou
 ## Adding a course
 
 1. Create a repo named after the course, using the same layout as Calculus 1.
-2. Add a row to the table above.
+2. Copy `.claude/settings.json` from Calculus 1, so class sessions run on Sonnet 5.5.
+3. Add a row to the table above.
