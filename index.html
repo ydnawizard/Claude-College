@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude College</title>
+<meta name="description" content="Self-paced college courses taught by Claude: syllabi and progress for each course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--soft:light-dark(#5b6170,#9aa1b0);--rule:light-dark(#e3e5ea,#262b35);--panel:light-dark(#f5f6f8,#171b23);--red:light-dark(#c1121f,#ff6b72);--blue:light-dark(#0b4f8a,#7fb2e5)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,56px)}h2{font-size:clamp(24px,3vw,30px)}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,5vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{border-top:6px solid var(--blue);border-bottom:1px solid var(--rule)}
+.sub{color:var(--soft);font-size:18px}
+.course{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 40px;padding-block:32px;border-bottom:1px solid var(--rule)}
+@media(max-width:760px){.course{grid-template-columns:minmax(0,1fr)}}
+.status{display:inline-block;font-size:14px;font-weight:600;color:var(--red);margin-bottom:6px}
+.meta{color:var(--soft);font-size:15px}
+.days{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px;margin:14px 0 6px}
+.days i{height:22px;border-radius:3px;background:var(--panel);border:1px solid var(--rule)}
+.days i.d{background:var(--blue);border-color:var(--blue)}
+.days i.x{background:color-mix(in srgb,var(--red) 30%,var(--bg))}
+.weeks{display:grid;gap:10px}
+details{border:1px solid var(--rule);border-radius:8px;background:var(--panel)}
+summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}
+summary span{font-weight:400;color:var(--soft)}
+ol{margin:0;padding:0 16px 14px 2.4em}li{margin-bottom:4px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+footer{color:var(--soft);font-size:14px}
+summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Claude College</h1>
+  <p class="sub">Self-paced, month-long college courses, each taught day by day by Claude: lessons, homework, quizzes and exams. This page shows each course's syllabus and how far along it is.</p>
+</div></header>
+
+<main class="band" style="padding-block:0"><div class="wrap" id="courses"></div></main>
+
+<section class="band"><div class="wrap">
+  <h2>How a course works</h2>
+  <div class="how">
+    <div><h3>A day</h3><p>Claude teaches a short lesson, assigns homework, checks the work line by line and ends with a three-question quiz.</p></div>
+    <div><h3>The record</h3><p>Each course has its own private repo with homework, exams, a gradebook and transcripts of every session.</p></div>
+    <div><h3>Grading</h3><p>Homework 30%, quizzes 20%, two midterm exams 25%, final exam 25%. Grades stay private.</p></div>
+  </div>
+</div></section>
+<footer class="band"><div class="wrap">Source: <a href="https://github.com/ydnawizard/Claude-College">github.com/ydnawizard/Claude-College</a></div></footer>
+
+<script>
+{
+/* Update `day` (last completed day) and `status` after each class day. */
+const COURSES=[
+  {name:'Calculus 1',status:'In progress',started:'2026-12-13',day:2,
+   blurb:'Limits, derivatives and their applications, and integrals through u-substitution. Main text: Stewart, Single Variable Calculus, 6th edition.',
+   exams:[7,14,21,29],
+   weeks:[
+    ['Precalc review and limits',['Diagnostic; functions and graphs','Exponentials, inverse functions, logs','Tangent lines, velocity, the idea of a limit','Limit laws and algebra tricks','Continuity','Limits at infinity, asymptotes','Quiz 1 and fixing weak spots']],
+    ['Derivatives',['Derivative from the definition','Power rule, exponentials','Product and quotient rules, trig derivatives','Chain rule','Implicit differentiation, log derivatives','Related rates','Linear approximation; Exam 1']],
+    ['Applications of derivatives',['Absolute and local max/min','Mean Value Theorem; shape of a graph','L\'Hôpital\'s rule','Curve sketching','Optimization','More optimization; antiderivatives','Exam 2']],
+    ['Integrals',['Areas and Riemann sums','The definite integral','Fundamental Theorem of Calculus','Indefinite integrals, net change','u-substitution','More substitution; area between curves','Cumulative review','Final exam','Review the final']]]},
+  {name:'Music Theory',status:'Not started',started:'',day:0,
+   blurb:'From reading notation to scales, keys, intervals, chords, harmony and song form, built around guitar. Main text: Open Music Theory, with musictheory.net for drill and ear training.',
+   exams:[7,14,21,29],
+   weeks:[
+    ['Reading music',['Diagnostic; note names, the keyboard, half and whole steps','Treble and bass clefs, ledger lines','Rhythm: note values, rests, time signatures','Dots, ties, eighths and sixteenths','Sharps, flats, naturals, enharmonics','Compound meter, syncopation, dynamics','Quiz 1 and fixing weak spots']],
+    ['Scales, keys and intervals',['The major scale','Sharp keys; the circle of fifths','Flat keys; transposing','Minor scales; relative and parallel keys','Intervals: number and quality','Inversion, consonance and dissonance','Exam 1']],
+    ['Chords and harmony',['Triads','Chords in a key; Roman numerals','Seventh chords','Inversions, slash chords, CAGED','Harmonic function and cadences','Common progressions and the 12-bar blues','Exam 2']],
+    ['Melody and form',['Chord tones and non-chord tones','Pentatonic and blues scales','Dorian and Mixolydian','Secondary dominants, borrowed chords','Phrases and song form','Analysis project','Cumulative review','Final exam and composition project','Review the final']]]},
+  {name:'Memory Training',status:'In progress',started:'2026-12-15',day:1,
+   blurb:'About 15 minutes a day of spaced review, memory techniques and short tests, measured against a day 1 baseline. Runs alongside the other courses.',
+   exams:[1,29,30],
+   weeks:[
+    ['Baseline',['Digit span, word list and names tests']],
+    ['Retrieval and spacing',['Blank-page recall and the spaced review deck, days 2–7']],
+    ['The memory palace',['Word lists along a route through home, days 8–14']],
+    ['Names and faces',['The link method, days 15–21']],
+    ['Numbers',['Chunking and the major system, days 22–28']],
+    ['Retest',['All three tests again, compared with day 1, days 29–30']]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nice=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})};
+document.getElementById('courses').innerHTML=COURSES.map(c=>{
+  let n=0;
+  const weeks=c.weeks.map(([t,items],wi)=>{const start=n+1;n+=items.length;
+    const lis=c.name==='Memory Training'?items.map(i=>`<li>${esc(i)}</li>`).join(''):items.map((i,k)=>`<li value="${start+k}">${esc(i)}</li>`).join('');
+    return `<details${wi===0?' open':''}><summary>${esc(t)} <span>· ${c.name==='Memory Training'?'':'days '+start+'–'+n}</span></summary><ol>${lis}</ol></details>`}).join('');
+  return `<article class="course"><div><span class="status">${esc(c.status)}</span><h2>${esc(c.name)}</h2><p>${esc(c.blurb)}</p>
+    <div class="days" aria-label="Day ${c.day} of 30">${Array.from({length:30},(_,i)=>`<i class="${i<c.day?'d':c.exams.includes(i+1)?'x':''}"></i>`).join('')}</div>
+    <p class="meta">${c.day?`Day ${c.day} of 30 done`:'Day 1 not yet taken'}${c.started?' · started '+esc(nice(c.started)):''}<br>Blue: days done. Red: exam and test days.</p></div>
+    <div class="weeks">${weeks}</div></article>`}).join('');
+}
+</script>
+</body>
+</html>

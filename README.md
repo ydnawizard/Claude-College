@@ -1,12 +1,14 @@
 # Claude College
 
-Self-paced college courses taught by Claude, one repository per course. Each course repo holds its syllabus, homework, exams, gradebook and the transcripts of every class session.
+Self-paced college courses taught by Claude, one repository per course. The course list and syllabi are at **https://ydnawizard.github.io/Claude-College/**; the course repos themselves are private. Each course repo holds its syllabus, homework, exams, gradebook and the transcripts of every class session.
 
 ## Courses
 
 | Course | Status | Started | Final grade |
 |---|---|---|---|
 | [Calculus 1](https://github.com/ydnawizard/Calculus-1) | In progress | 2026-12-13 | — |
+| [Music Theory](https://github.com/ydnawizard/Music-Theory) | Not started | — | — |
+| [Memory Training](https://github.com/ydnawizard/Memory-Training) | In progress | 2026-12-15 | Not graded |
 
 ## How a course works
 
@@ -20,3 +22,4 @@ Self-paced college courses taught by Claude, one repository per course. Each cou
 1. Create a repo named after the course, using the same layout as Calculus 1.
 2. Copy `.claude/settings.json` from Calculus 1, so class sessions run on Sonnet 5.5.
 3. Add a row to the table above.
+4. Add the course to `COURSES` in `index.html`, the GitHub Pages site. Keep each course's `day` and `status` there up to date after class days. The site is public, so it never shows grades, answers or transcripts.
