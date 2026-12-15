@@ -8,7 +8,7 @@ Self-paced college courses taught by Claude, one repository per course. The cour
 |---|---|---|---|
 | [Calculus 1](https://github.com/ydnawizard/Calculus-1) | In progress (mastery-paced) | 2026-12-13 | — |
 | [Physics 1](https://github.com/ydnawizard/Physics-1) | Starting | 2026-12-15 | — |
-| [Music Theory](https://github.com/ydnawizard/Music-Theory) | Not started | — | — |
+| [Music Theory](https://github.com/ydnawizard/Music-Theory) | Starting (mastery-paced) | 2026-12-15 | — |
 | [Memory Training](https://github.com/ydnawizard/Memory-Training) | In progress | 2026-12-15 | Not graded |
 
 ## Daily study plan
@@ -18,7 +18,7 @@ All four courses run on one 10-hour daily itinerary, kept in the private [Study-
 ## How a course works
 
 - **Syllabus:** each course's README lays out the day-by-day plan and the textbooks.
-- **Class sessions:** Claude Code is opened in the course repo, and the session starts with "Day N". Claude teaches the lesson, checks the work and gives a short quiz. Calculus and Physics are mastery-paced (85% on a unit test to move on); Music Theory and Memory Training run 30 days.
+- **Class sessions:** Claude Code is opened in the course repo, and the session starts with "Day N". Claude teaches the lesson, checks the work and gives a short quiz. Calculus, Physics and Music Theory are mastery-paced (85% on a unit test to move on); Memory Training runs about 30 days, repeating a week when a technique isn't working yet.
 - **Records:** homework goes in `homework/`, exams in `exams/` and scores in `grades/gradebook.md`. Transcripts are saved to `transcripts/` with `scripts/save-transcript.py`.
 - **Grading:** homework 30%, quizzes 20%, midterm exams 25%, final exam 25%.
 

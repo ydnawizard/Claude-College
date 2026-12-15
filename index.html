@@ -50,7 +50,7 @@ summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offs
   <div class="how">
     <div><h3>A day</h3><p>Claude teaches a short lesson, assigns homework, checks the work line by line and ends with a three-question quiz.</p></div>
     <div><h3>The record</h3><p>Each course has its own private repo with homework, exams, a gradebook and transcripts of every session.</p></div>
-    <div><h3>Pacing</h3><p>Calculus and Physics are mastery-paced: a unit ends with a test, and the next starts only at 85% or better. Music Theory and Memory Training run 30 days.</p></div>
+    <div><h3>Pacing</h3><p>Calculus, Physics and Music Theory are mastery-paced: a unit ends with a test, and the next starts only at 85% or better. Memory Training runs about 30 days, repeating a week when its technique needs more practice.</p></div>
     <div><h3>The daily plan</h3><p>Ten hours a day across all four courses, built on retrieval practice, spacing, pretesting, interleaving and teach-back. Grades stay private.</p></div>
   </div>
 </div></section>
@@ -70,16 +70,11 @@ const COURSES=[
   {name:'Physics 1',status:'Starting',started:'2026-12-15',pace:'units',now:'Unit 0: diagnostic, units and measurement',
    blurb:'Calculus-based mechanics, mastery-paced alongside Calculus 1: units and vectors, motion, Newton\'s laws, energy, momentum, rotation, gravitation and oscillations. Main text: OpenStax University Physics, Volume 1.',
    units:[['Units and measurement',['Diagnostic','SI units, conversions, significant figures, dimensional analysis'],0],['Vectors',['Components, addition, dot and cross product'],0],['Motion in a straight line',['Kinematics'],0],['Motion in two dimensions',['Projectiles, circular and relative motion','Exam 1'],0],['Newton\'s laws',['Forces and free-body diagrams'],0],['Applications of Newton\'s laws',['Friction, drag, circular dynamics'],0],['Work and kinetic energy',['Work-energy theorem'],0],['Potential energy and conservation',['Conservation of energy','Exam 2'],0],['Momentum and collisions',['Impulse, collisions'],0],['Rotation',['Fixed-axis rotation, torque'],0],['Angular momentum',['Rolling, angular momentum'],0],['Static equilibrium',['Equilibrium, elasticity','Exam 3'],0],['Gravitation',['Newton\'s law of gravitation, orbits'],0],['Oscillations',['Simple harmonic motion','Final exam'],0]]},
-  {name:'Music Theory',status:'Not started',started:'',day:0,
-   blurb:'From reading notation to scales, keys, intervals, chords, harmony and song form, built around guitar. Main text: Open Music Theory, with musictheory.net for drill and ear training.',
-   exams:[7,14,21,29],
-   weeks:[
-    ['Reading music',['Diagnostic; note names, the keyboard, half and whole steps','Treble and bass clefs, ledger lines','Rhythm: note values, rests, time signatures','Dots, ties, eighths and sixteenths','Sharps, flats, naturals, enharmonics','Compound meter, syncopation, dynamics','Quiz 1 and fixing weak spots']],
-    ['Scales, keys and intervals',['The major scale','Sharp keys; the circle of fifths','Flat keys; transposing','Minor scales; relative and parallel keys','Intervals: number and quality','Inversion, consonance and dissonance','Exam 1']],
-    ['Chords and harmony',['Triads','Chords in a key; Roman numerals','Seventh chords','Inversions, slash chords, CAGED','Harmonic function and cadences','Common progressions and the 12-bar blues','Exam 2']],
-    ['Melody and form',['Chord tones and non-chord tones','Pentatonic and blues scales','Dorian and Mixolydian','Secondary dominants, borrowed chords','Phrases and song form','Analysis project','Cumulative review','Final exam and composition project','Review the final']]]},
+  {name:'Music Theory',status:'Starting',started:'2026-12-15',pace:'units',now:'Unit 0: diagnostic',
+   blurb:'From reading notation to scales, keys, intervals, chords, harmony and song form, built around guitar. Mastery-paced: each unit ends with a test, and the next starts at 85% or better. Main text: Open Music Theory, with musictheory.net for drill and ear training.',
+   units:[['Diagnostic',['What you know from playing'],0],['Pitch and notation',['Note names, the keyboard, half and whole steps','Treble and bass clefs, ledger lines','Sharps, flats, enharmonics'],0],['Rhythm and meter',['Note values, rests, time signatures','Dots, ties, eighths and sixteenths','Compound meter, syncopation'],0],['Scales and keys',['The major scale','Key signatures and the circle of fifths','Minor scales; relative and parallel keys'],0],['Intervals',['Number and quality','Inversion, consonance and dissonance','Exam 1'],0],['Chords',['Triads','Roman numerals','Seventh chords','Inversions and voicing'],0],['Harmony',['Function and cadences','Common progressions and the 12-bar blues','Exam 2'],0],['Melody',['Chord tones and non-chord tones','Pentatonic and blues scales','Dorian and Mixolydian'],0],['Color and form',['Secondary dominants, borrowed chords','Phrases and song form','Song analysis','Final exam and composition project'],0]]},
   {name:'Memory Training',status:'In progress',started:'2026-12-15',day:1,
-   blurb:'About 15 minutes a day of spaced review, memory techniques and short tests, measured against a day 1 baseline. Runs alongside the other courses.',
+   blurb:'About 15 minutes a day of spaced review, memory techniques and short tests, measured against a day 1 baseline. About 30 days: a week is repeated if its technique isn\'t working yet.',
    exams:[1,29,30],
    weeks:[
     ['Baseline',['Digit span, word list and names tests']],
