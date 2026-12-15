@@ -40,7 +40,7 @@ summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offs
 <body>
 <header class="band"><div class="wrap">
   <h1>Claude College</h1>
-  <p class="sub">Self-paced, month-long college courses, each taught day by day by Claude: lessons, homework, quizzes and exams. This page shows each course's syllabus and how far along it is.</p>
+  <p class="sub">Self-paced college courses, each taught day by day by Claude: lessons, homework, quizzes and exams. This page shows each course's syllabus and how far along it is.</p>
 </div></header>
 
 <main class="band" style="padding-block:0"><div class="wrap" id="courses"></div></main>
@@ -50,23 +50,26 @@ summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offs
   <div class="how">
     <div><h3>A day</h3><p>Claude teaches a short lesson, assigns homework, checks the work line by line and ends with a three-question quiz.</p></div>
     <div><h3>The record</h3><p>Each course has its own private repo with homework, exams, a gradebook and transcripts of every session.</p></div>
-    <div><h3>Grading</h3><p>Homework 30%, quizzes 20%, two midterm exams 25%, final exam 25%. Grades stay private.</p></div>
+    <div><h3>Pacing</h3><p>Calculus and Physics are mastery-paced: a unit ends with a test, and the next starts only at 85% or better. Music Theory and Memory Training run 30 days.</p></div>
+    <div><h3>The daily plan</h3><p>Ten hours a day across all four courses, built on retrieval practice, spacing, pretesting, interleaving and teach-back. Grades stay private.</p></div>
   </div>
 </div></section>
 <footer class="band"><div class="wrap">Source: <a href="https://github.com/ydnawizard/Claude-College">github.com/ydnawizard/Claude-College</a></div></footer>
 
 <script>
 {
-/* Update `day` (last completed day) and `status` after each class day. */
+/* Day-paced courses: update `day` (last completed day). Unit-paced: set each unit's third value to 1 when mastered, and `now`. Update `status` too. */
 const COURSES=[
-  {name:'Calculus 1',status:'In progress',started:'2026-12-13',day:2,
-   blurb:'Limits, derivatives and their applications, and integrals through u-substitution. Main text: Stewart, Single Variable Calculus, 6th edition.',
-   exams:[7,14,21,29],
-   weeks:[
-    ['Precalc review and limits',['Diagnostic; functions and graphs','Exponentials, inverse functions, logs','Tangent lines, velocity, the idea of a limit','Limit laws and algebra tricks','Continuity','Limits at infinity, asymptotes','Quiz 1 and fixing weak spots']],
-    ['Derivatives',['Derivative from the definition','Power rule, exponentials','Product and quotient rules, trig derivatives','Chain rule','Implicit differentiation, log derivatives','Related rates','Linear approximation; Exam 1']],
-    ['Applications of derivatives',['Absolute and local max/min','Mean Value Theorem; shape of a graph','L\'Hôpital\'s rule','Curve sketching','Optimization','More optimization; antiderivatives','Exam 2']],
-    ['Integrals',['Areas and Riemann sums','The definite integral','Fundamental Theorem of Calculus','Indefinite integrals, net change','u-substitution','More substitution; area between curves','Cumulative review','Final exam','Review the final']]]},
+  {name:'Calculus 1',status:'In progress',started:'2026-12-13',pace:'units',now:'Unit 0: precalc foundations (exponents and radicals next)',
+   blurb:'Limits, derivatives and their applications, and integrals through u-substitution. Mastery-paced: each unit ends with a test, and the next unit starts at 85% or better. Main text: Stewart, Single Variable Calculus, 6th edition.',
+   units:[['Precalc foundations',['Factoring and rational expressions','Exponents, radicals, rationalizing','Functions, domain, composition','Inequalities and absolute value','Trig: special triangles, unit circle','Exponentials and logs'],0],
+    ['Limits and continuity',['Tangents, velocity, the idea of a limit','Limit laws','Continuity','Limits at infinity'],0],
+    ['Derivatives',['From the definition','Power rule, exponentials','Product, quotient, trig','Chain rule','Implicit and log derivatives','Related rates, linear approximation','Exam 1'],0],
+    ['Applications of derivatives',['Max and min','Mean Value Theorem, shape of a graph','L\'Hôpital\'s rule','Curve sketching','Optimization','Antiderivatives','Exam 2'],0],
+    ['Integrals',['Riemann sums','The definite integral','Fundamental Theorem','Indefinite integrals, net change','u-substitution, area between curves','Final exam'],0]]},
+  {name:'Physics 1',status:'Starting',started:'2026-12-15',pace:'units',now:'Unit 0: diagnostic, units and measurement',
+   blurb:'Calculus-based mechanics, mastery-paced alongside Calculus 1: units and vectors, motion, Newton\'s laws, energy, momentum, rotation, gravitation and oscillations. Main text: OpenStax University Physics, Volume 1.',
+   units:[['Units and measurement',['Diagnostic','SI units, conversions, significant figures, dimensional analysis'],0],['Vectors',['Components, addition, dot and cross product'],0],['Motion in a straight line',['Kinematics'],0],['Motion in two dimensions',['Projectiles, circular and relative motion','Exam 1'],0],['Newton\'s laws',['Forces and free-body diagrams'],0],['Applications of Newton\'s laws',['Friction, drag, circular dynamics'],0],['Work and kinetic energy',['Work-energy theorem'],0],['Potential energy and conservation',['Conservation of energy','Exam 2'],0],['Momentum and collisions',['Impulse, collisions'],0],['Rotation',['Fixed-axis rotation, torque'],0],['Angular momentum',['Rolling, angular momentum'],0],['Static equilibrium',['Equilibrium, elasticity','Exam 3'],0],['Gravitation',['Newton\'s law of gravitation, orbits'],0],['Oscillations',['Simple harmonic motion','Final exam'],0]]},
   {name:'Music Theory',status:'Not started',started:'',day:0,
    blurb:'From reading notation to scales, keys, intervals, chords, harmony and song form, built around guitar. Main text: Open Music Theory, with musictheory.net for drill and ear training.',
    exams:[7,14,21,29],
@@ -88,7 +91,14 @@ const COURSES=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nice=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})};
-document.getElementById('courses').innerHTML=COURSES.map(c=>{
+const unitCourse=c=>{const done=c.units.filter(u=>u[2]).length,parts=c.units.reduce((n,u)=>n+u[1].length,0);
+  const strip=c.units.map((u,i)=>`<i class="${i<done?'d':i===done?'x':''}" style="grid-column:span 1"></i>`).join('');
+  const weeks=c.units.map(([t,items,ok],i)=>`<details${i===done?' open':''}><summary>Unit ${i}: ${esc(t)} <span>· ${ok?'mastered':i===done?'current':'ahead'}</span></summary><ol>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`).join('');
+  return `<article class="course"><div><span class="status">${esc(c.status)}</span><h2>${esc(c.name)}</h2><p>${esc(c.blurb)}</p>
+    <div class="days" style="grid-template-columns:repeat(${c.units.length},minmax(0,1fr))" aria-label="${done} of ${c.units.length} units mastered">${strip}</div>
+    <p class="meta">${done} of ${c.units.length} units mastered · now: ${esc(c.now)}${c.started?'<br>Started '+esc(nice(c.started)):''}<br>Blue: mastered. Red: current unit.</p></div>
+    <div class="weeks">${weeks}</div></article>`};
+document.getElementById('courses').innerHTML=COURSES.map(c=>{if(c.pace==='units')return unitCourse(c);
   let n=0;
   const weeks=c.weeks.map(([t,items],wi)=>{const start=n+1;n+=items.length;
     const lis=c.name==='Memory Training'?items.map(i=>`<li>${esc(i)}</li>`).join(''):items.map((i,k)=>`<li value="${start+k}">${esc(i)}</li>`).join('');
