@@ -76,6 +76,8 @@ const COURSES=[
   {name:'Linear Algebra',status:'Not started',pace:'units',now:'begins after Calculus precalculus review',
    blurb:'Linear systems, matrices, determinants, vector spaces, eigenvalues and orthogonality. Mastery-paced: each unit ends with a test, and the next starts at 85% or better. Main text: David C. Lay, Linear Algebra and Its Applications.',
    units:[['Diagnostic',['What you remember'],0],['Linear equations',['Systems and row reduction','Vector and matrix equations','Linear independence and transformations'],0],['Matrix algebra',['Operations and inverses','Factorizations and subspaces'],0],['Determinants',['Properties and Cramer\'s rule','Exam 1'],0],['Vector spaces',['Null and column spaces','Bases, dimension, rank'],0],['Eigenvalues and eigenvectors',['Diagonalization','Exam 2'],0],['Orthogonality',['Projections, Gram–Schmidt, least squares'],0],['Symmetric matrices',['Quadratic forms and the SVD','Final exam'],0]]},
+  {name:'Logophilia',status:'In progress',started:'2026-12-16',pace:'daily',
+   blurb:'A light daily habit, about 15 minutes: spelling review and definitions from a growing pool of words. Not graded.'},
   {name:'Memory Training',status:'In progress',started:'2026-12-15',day:1,
    blurb:'About 15 minutes a day of spaced review, memory techniques and short tests, measured against a day 1 baseline. About 30 days: a week is repeated if its technique isn\'t working yet.',
    exams:[1,29,30],
@@ -97,6 +99,7 @@ const unitCourse=c=>{const done=c.units.filter(u=>u[2]).length,parts=c.units.red
     <p class="meta">${done} of ${c.units.length} units mastered · now: ${esc(c.now)}${c.started?'<br>Started '+esc(nice(c.started)):''}<br>Blue: mastered. Red: current unit.</p></div>
     <div class="weeks">${weeks}</div></article>`};
 document.getElementById('courses').innerHTML=COURSES.map(c=>{if(c.pace==='units')return unitCourse(c);
+  if(c.pace==='daily')return `<article class="course"><div><span class="status">${esc(c.status)}</span><h2>${esc(c.name)}</h2><p>${esc(c.blurb)}</p><p class="meta">Started ${esc(nice(c.started))}</p></div><div></div></article>`;
   let n=0;
   const weeks=c.weeks.map(([t,items],wi)=>{const start=n+1;n+=items.length;
     const lis=c.name==='Memory Training'?items.map(i=>`<li>${esc(i)}</li>`).join(''):items.map((i,k)=>`<li value="${start+k}">${esc(i)}</li>`).join('');

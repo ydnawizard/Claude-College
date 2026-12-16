@@ -10,6 +10,7 @@ Self-paced college courses taught by Claude, one repository per course. The cour
 | [Physics 1](https://github.com/ydnawizard/Physics-1) | Starting | 2026-12-15 | — |
 | [Music Theory](https://github.com/ydnawizard/Music-Theory) | In progress (mastery-paced) | 2026-12-15 | — |
 | [Linear Algebra](https://github.com/ydnawizard/Linear-Algebra) | Not started (begins after precalculus review) | — | — |
+| [Logophilia](https://github.com/ydnawizard/Logophilia) | In progress | 2026-12-16 | Not graded |
 | [Memory Training](https://github.com/ydnawizard/Memory-Training) | In progress | 2026-12-15 | Not graded |
 
 ## Daily study plan
