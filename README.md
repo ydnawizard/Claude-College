@@ -15,7 +15,7 @@ Self-paced college courses taught by Claude, one repository per course. The cour
 
 ## Daily study plan
 
-All four courses run on one daily itinerary (about 9½ hours on weekdays, 6 on weekends), kept in the private [Study-Plan](https://github.com/ydnawizard/Study-Plan) repo. Claude writes each day's specific tasks from the previous day's results.
+All four courses run on one daily itinerary (about 9¾ hours a day, weekends included), kept in the private [Study-Plan](https://github.com/ydnawizard/Study-Plan) repo. Claude writes each day's specific tasks from the previous day's results.
 
 ## How a course works
 
