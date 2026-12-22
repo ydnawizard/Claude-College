@@ -10,12 +10,12 @@ Self-paced college courses taught by Claude, one repository per course. The cour
 | [Physics 1](https://github.com/ydnawizard/Physics-1) | Starting | 2026-12-15 | — |
 | [Music Theory](https://github.com/ydnawizard/Music-Theory) | In progress (mastery-paced) | 2026-12-15 | — |
 | [Linear Algebra](https://github.com/ydnawizard/Linear-Algebra) | Not started (begins after precalculus review) | — | — |
-| [Logophilia](https://github.com/ydnawizard/Logophilia) | In progress | 2026-12-16 | Not graded |
+| [Logophilia](https://github.com/ydnawizard/Logophilia) | Paused (since 2026-12-22) | 2026-12-16 | Not graded |
 | [Memory Training](https://github.com/ydnawizard/Memory-Training) | In progress | 2026-12-15 | Not graded |
 
 ## Daily study plan
 
-All four courses run on one daily itinerary (about 9¾ hours a day, weekends included), kept in the private [Study-Plan](https://github.com/ydnawizard/Study-Plan) repo. Claude writes each day's specific tasks from the previous day's results.
+All four courses run on one daily itinerary (about 10½ hours a day, weekends included, with a daily two-hour ice skating session), kept in the private [Study-Plan](https://github.com/ydnawizard/Study-Plan) repo. Claude writes each day's specific tasks from the previous day's results.
 
 ## How a course works
 
