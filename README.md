@@ -9,18 +9,18 @@ Self-paced college courses taught by Claude, one repository per course. The cour
 | [Calculus 1](https://github.com/ydnawizard/Calculus-1) | In progress (mastery-paced) | 2026-12-13 | — |
 | [Physics 1](https://github.com/ydnawizard/Physics-1) | Starting | 2026-12-15 | — |
 | [Music Theory](https://github.com/ydnawizard/Music-Theory) | In progress (mastery-paced) | 2026-12-15 | — |
-| [Linear Algebra](https://github.com/ydnawizard/Linear-Algebra) | Not started (begins after precalculus review) | — | — |
+| [Linear Algebra](https://github.com/ydnawizard/Linear-Algebra) | In progress (mastery-paced) | 2026-12-31 | — |
 | [Logophilia](https://github.com/ydnawizard/Logophilia) | Paused (since 2026-12-22) | 2026-12-16 | Not graded |
 | [Memory Training](https://github.com/ydnawizard/Memory-Training) | In progress | 2026-12-15 | Not graded |
 
 ## Daily study plan
 
-All four courses run on one daily itinerary (about 10½ hours a day, weekends included, with a daily two-hour ice skating session), kept in the private [Study-Plan](https://github.com/ydnawizard/Study-Plan) repo. Claude writes each day's specific tasks from the previous day's results.
+All five courses run on one daily itinerary (about 12 hours a day, weekends included, with a daily two-hour ice skating session), kept in the private [Study-Plan](https://github.com/ydnawizard/Study-Plan) repo. Claude writes each day's specific tasks from the previous day's results.
 
 ## How a course works
 
 - **Syllabus:** each course's README lays out the day-by-day plan and the textbooks.
-- **Class sessions:** Claude Code is opened in the course repo, and the session starts with "Day N". Claude teaches the lesson, checks the work and gives a short quiz. Calculus, Physics and Music Theory are mastery-paced (85% on a unit test to move on); Memory Training runs about 30 days, repeating a week when a technique isn't working yet.
+- **Class sessions:** Claude Code is opened in the course repo, and the session starts with "Day N". Claude teaches the lesson, checks the work and gives a short quiz. Calculus, Physics, Music Theory and Linear Algebra are mastery-paced (85% on a unit test to move on); Memory Training runs about 30 days, repeating a week when a technique isn't working yet.
 - **Records:** homework goes in `homework/`, exams in `exams/` and scores in `grades/gradebook.md`. Transcripts are saved to `transcripts/` with `scripts/save-transcript.py`.
 - **Grading:** homework 30%, quizzes 20%, midterm exams 25%, final exam 25%.
 
